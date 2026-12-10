@@ -4,7 +4,7 @@
 
 <section class="release" id="unreleased">
 
-## Unreleased (2026-11-21)
+## Unreleased (2026-12-10)
 
 <section class="commits">
 
@@ -12,6 +12,7 @@
 
 <details>
 
+-   [`64ddf8e`](https://github.com/stdlib-js/stdlib/commit/64ddf8ee6ff0d5f5c60bfa9ba23151df29c45fc5) - **docs:** improve doctests for ndarray instances in `ndarray/slice-dimension` [(#17307)](https://github.com/stdlib-js/stdlib/pull/17307) _(by Subhankar satpathy)_
 -   [`5aadc76`](https://github.com/stdlib-js/stdlib/commit/5aadc76d03d8e3c511de2f14131be73dfe118af9) - **bench:** refactor to use string interpolation in `ndarray` [(#11445)](https://github.com/stdlib-js/stdlib/pull/11445) _(by Karan Anand)_
 
 </details>
@@ -24,9 +25,10 @@
 
 ### Contributors
 
-A total of 1 person contributed to this release. Thank you to this contributor:
+A total of 2 people contributed to this release. Thank you to the following contributors:
 
 -   Karan Anand
+-   Subhankar satpathy
 
 </section>
 
