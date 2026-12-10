@@ -45,14 +45,32 @@ limitations under the License.
 
 <!-- Package usage documentation. -->
 
+<section class="installation">
 
+## Installation
+
+```bash
+npm install @stdlib/ndarray-slice-dimension
+```
+
+Alternatively,
+
+-   To load the package in a website via a `script` tag without installation and bundlers, use the [ES Module][es-module] available on the [`esm`][esm-url] branch (see [README][esm-readme]).
+-   If you are using Deno, visit the [`deno`][deno-url] branch (see [README][deno-readme] for usage intructions).
+-   For use in Observable, or in browser/node environments, use the [Universal Module Definition (UMD)][umd] build available on the [`umd`][umd-url] branch (see [README][umd-readme]).
+
+The [branches.md][branches-url] file summarizes the available branches and displays a diagram illustrating their relationships.
+
+To view installation and usage instructions specific to each branch build, be sure to explicitly navigate to the respective README files on each branch, as linked to above.
+
+</section>
 
 <section class="usage">
 
 ## Usage
 
 ```javascript
-import sliceDimension from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-slice-dimension@deno/mod.js';
+var sliceDimension = require( '@stdlib/ndarray-slice-dimension' );
 ```
 
 #### sliceDimension( x, dim, slice\[, options] )
@@ -60,9 +78,8 @@ import sliceDimension from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-slice-
 Returns a **read-only** view of an input [`ndarray`][@stdlib/ndarray/ctor] when sliced along a specified dimension.
 
 ```javascript
-import Slice from 'https://cdn.jsdelivr.net/gh/stdlib-js/slice-ctor@deno/mod.js';
-import ndarray from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-ctor@deno/mod.js';
-import ndarray2array from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-to-array@deno/mod.js';
+var Slice = require( '@stdlib/slice-ctor' );
+var ndarray = require( '@stdlib/ndarray-ctor' );
 
 var buffer = [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ];
 var shape = [ 3, 2 ];
@@ -70,25 +87,19 @@ var strides = [ 2, 1 ];
 var offset = 0;
 
 var x = ndarray( 'generic', buffer, shape, strides, offset, 'row-major' );
-// returns <ndarray>
+// returns <ndarray>[ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 
 var sh = x.shape;
 // returns [ 3, 2 ]
-
-var arr = ndarray2array( x );
-// returns [ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 
 var s = new Slice( null, null, -1 );
 // returns <Slice>
 
 var y = sliceDimension( x, 0, s );
-// returns <ndarray>
+// returns <ndarray>[ [ 5.0, 6.0 ], [ 3.0, 4.0 ], [ 1.0, 2.0 ] ]
 
 sh = y.shape;
 // returns [ 3, 2 ]
-
-arr = ndarray2array( y );
-// returns [ [ 5.0, 6.0 ], [ 3.0, 4.0 ], [ 1.0, 2.0 ] ]
 ```
 
 The function accepts the following arguments:
@@ -105,9 +116,8 @@ The function supports the following `options`:
 By default, the function throws an error when provided a slice which exceeds array bounds. To return an empty array when a slice exceeds array bounds, set the `strict` option to `false`.
 
 ```javascript
-import Slice from 'https://cdn.jsdelivr.net/gh/stdlib-js/slice-ctor@deno/mod.js';
-import ndarray from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-ctor@deno/mod.js';
-import ndarray2array from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-to-array@deno/mod.js';
+var Slice = require( '@stdlib/slice-ctor' );
+var ndarray = require( '@stdlib/ndarray-ctor' );
 
 var buffer = [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 ];
 var shape = [ 3, 2 ];
@@ -115,13 +125,10 @@ var strides = [ 2, 1 ];
 var offset = 0;
 
 var x = ndarray( 'generic', buffer, shape, strides, offset, 'row-major' );
-// returns <ndarray>
+// returns <ndarray>[ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 
 var sh = x.shape;
 // returns [ 3, 2 ]
-
-var arr = ndarray2array( x );
-// returns [ [ 1.0, 2.0 ], [ 3.0, 4.0 ], [ 5.0, 6.0 ] ]
 
 var s = new Slice( 10, 20, 2 );
 // returns <Slice>
@@ -133,9 +140,6 @@ var y = sliceDimension( x, 1, s, {
 
 sh = y.shape;
 // returns [ 3, 0 ]
-
-arr = ndarray2array( y );
-// returns []
 ```
 
 </section>
@@ -161,11 +165,10 @@ arr = ndarray2array( y );
 <!-- eslint-disable new-cap -->
 
 ```javascript
-import S from 'https://cdn.jsdelivr.net/gh/stdlib-js/slice-ctor@deno/mod.js';
-import array from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-array@deno/mod.js';
-import ndarray2array from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-to-array@deno/mod.js';
-import zeroTo from 'https://cdn.jsdelivr.net/gh/stdlib-js/array-base-zero-to@deno/mod.js';
-import sliceDimension from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-slice-dimension@deno/mod.js';
+var S = require( '@stdlib/slice-ctor' );
+var array = require( '@stdlib/ndarray-array' );
+var zeroTo = require( '@stdlib/array-base-zero-to' );
+var sliceDimension = require( '@stdlib/ndarray-slice-dimension' );
 
 // Alias `null` to allow for more compact indexing expressions:
 var _ = null;
@@ -180,44 +183,26 @@ var x = array( buf, {
 
 // Get each matrix...
 var y1 = sliceDimension( x, 0, 0 );
-// returns <ndarray>
-
-var a1 = ndarray2array( y1 );
-// returns [ [ 0, 1, 2 ], [ 3, 4, 5 ], [ 6, 7, 8 ] ]
+// returns <ndarray>[ [ 0, 1, 2 ], [ 3, 4, 5 ], [ 6, 7, 8 ] ]
 
 var y2 = sliceDimension( x, 0, 1 );
-// returns <ndarray>
-
-var a2 = ndarray2array( y2 );
-// returns [ [ 9, 10, 11 ], [ 12, 13, 14 ], [ 15, 16, 17 ] ]
+// returns <ndarray>[ [ 9, 10, 11 ], [ 12, 13, 14 ], [ 15, 16, 17 ] ]
 
 var y3 = sliceDimension( x, 0, 2 );
-// returns <ndarray>
-
-var a3 = ndarray2array( y3 );
-// returns [ [ 18, 19, 20 ], [ 21, 22, 23 ], [ 24, 25, 26 ] ]
+// returns <ndarray>[ [ 18, 19, 20 ], [ 21, 22, 23 ], [ 24, 25, 26 ] ]
 
 // Reverse the matrix order:
 var s = S( _, _, -1 );
 var y4 = sliceDimension( x, 0, s );
-// returns <ndarray>
-
-var a4 = ndarray2array( y4 );
-// returns [...]
+// returns <ndarray>[ [ [ 18, 19, 20 ], [ 21, 22, 23 ], [ 24, 25, 26 ] ], [ [ 9, 10, 11 ], [ 12, 13, 14 ], [ 15, 16, 17 ] ], [ [ 0, 1, 2 ], [ 3, 4, 5 ], [ 6, 7, 8 ] ] ]
 
 // Get the second rows from each matrix:
 var y5 = sliceDimension( x, 1, 1 );
-// returns <ndarray>
-
-var a5 = ndarray2array( y5 );
-// returns [ [ 3, 4, 5 ], [ 12, 13, 14 ], [ 21, 22, 23 ] ]
+// returns <ndarray>[ [ 3, 4, 5 ], [ 12, 13, 14 ], [ 21, 22, 23 ] ]
 
 // Get the second columns from each matrix:
 var y6 = sliceDimension( x, 2, 1 );
-// returns <ndarray>
-
-var a6 = ndarray2array( y6 );
-// returns [ [ 1, 4, 7 ], [ 10, 13, 16 ], [ 19, 22, 25 ] ]
+// returns <ndarray>[ [ 1, 4, 7 ], [ 10, 13, 16 ], [ 19, 22, 25 ] ]
 ```
 
 </section>
@@ -259,7 +244,7 @@ var a6 = ndarray2array( y6 );
 
 ## Notice
 
-This package is part of [stdlib][stdlib], a standard library with an emphasis on numerical and scientific computing. The library provides a collection of robust, high performance libraries for mathematics, statistics, streams, utilities, and more.
+This package is part of [stdlib][stdlib], a standard library for JavaScript and Node.js, with an emphasis on numerical and scientific computing. The library provides a collection of robust, high performance libraries for mathematics, statistics, streams, utilities, and more.
 
 For more information on the project, filing bug reports and feature requests, and guidance on how to develop [stdlib][stdlib], see the main project [repository][stdlib].
 
@@ -322,19 +307,19 @@ Copyright &copy; 2016-2026. The Stdlib [Authors][stdlib-authors].
 
 [stdlib-license]: https://raw.githubusercontent.com/stdlib-js/ndarray-slice-dimension/main/LICENSE
 
-[@stdlib/ndarray/ctor]: https://github.com/stdlib-js/ndarray-ctor/tree/deno
+[@stdlib/ndarray/ctor]: https://github.com/stdlib-js/ndarray-ctor
 
-[@stdlib/slice/ctor]: https://github.com/stdlib-js/slice-ctor/tree/deno
+[@stdlib/slice/ctor]: https://github.com/stdlib-js/slice-ctor
 
 <!-- <related-links> -->
 
-[@stdlib/ndarray/array]: https://github.com/stdlib-js/ndarray-array/tree/deno
+[@stdlib/ndarray/array]: https://github.com/stdlib-js/ndarray-array
 
-[@stdlib/ndarray/slice]: https://github.com/stdlib-js/ndarray-slice/tree/deno
+[@stdlib/ndarray/slice]: https://github.com/stdlib-js/ndarray-slice
 
-[@stdlib/ndarray/slice-dimension-from]: https://github.com/stdlib-js/ndarray-slice-dimension-from/tree/deno
+[@stdlib/ndarray/slice-dimension-from]: https://github.com/stdlib-js/ndarray-slice-dimension-from
 
-[@stdlib/ndarray/slice-dimension-to]: https://github.com/stdlib-js/ndarray-slice-dimension-to/tree/deno
+[@stdlib/ndarray/slice-dimension-to]: https://github.com/stdlib-js/ndarray-slice-dimension-to
 
 <!-- </related-links> -->
 
